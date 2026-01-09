@@ -1,11 +1,12 @@
 package hook
 
 import (
+	"encoding/json"
 	"io"
 	"net/http"
 )
 
-func ApiCall(url string) ([]byte, error) {
+func ApiCall(url string, typ any) (any, error) {
 	resp, err := http.Get(url)
 	if err != nil {
 		return nil, err
@@ -20,6 +21,10 @@ func ApiCall(url string) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
+	err = json.Unmarshal(data, typ)
+	if err != nil {
+		return nil, err
+	}
 
-	return data, nil
+	return typ, nil
 }

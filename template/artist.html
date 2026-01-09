@@ -40,21 +40,21 @@
             <!-- LOCATIONS -->
             <div class="info-card">
                 <h2>Tour Locations</h2>
-                <p>
-                    <a href="{{ .Artist.Locations }}" target="_blank">
-                        View all locations
-                    </a>
-                </p>
+                {{ range $location, $dates := .Relation.DatesLocations }}
+                    <div class="relation-item">
+                        <h3>{{ $location }}</h3>
+                    </div>
+                {{ end }}
             </div>
 
             <!-- CONCERT DATES -->
             <div class="info-card">
                 <h2>Concert Dates</h2>
-                <p>
-                    <a href="{{ .Artist.ConcertDates }}" target="_blank">
-                        View upcoming concerts
-                    </a>
-                </p>
+                 {{ range $location, $dates := .Relation.DatesLocations }}
+                    <div class="relation-item">
+                        <h3>{{ $dates }}</h3> <br>
+                    </div>
+                {{ end }}
             </div>
 
             <!-- RELATIONS -->
@@ -62,7 +62,7 @@
             <h2>Concert Relations</h2>
 
             <div class="relations-list">
-                {{ range $location, $dates := .Relations.DatesLocations }}
+                {{ range $location, $dates := .Relation.DatesLocations }}
                     <div class="relation-item">
                         <h3>{{ $location }}</h3>
                         <ul>

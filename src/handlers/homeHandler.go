@@ -1,44 +1,16 @@
 package handler
 
 import (
-	"encoding/json"
-	"fmt"
 	"html/template"
-	"io"
 	"net/http"
 
+	hook "gr-tr/src/hook"
 	model "gr-tr/src/models"
 )
 
 const ARTIST_URL = "https://groupietrackers.herokuapp.com/api/artists"
 
-func getArtists() ([]model.Artist, error) {
-	resp, err := http.Get(ARTIST_URL)
-	if err != nil {
-		return nil, err
-	}
-	defer resp.Body.Close()
-
-	if resp.StatusCode != http.StatusOK {
-		return nil, http.ErrHandlerTimeout
-	}
-
-	body, err := io.ReadAll(resp.Body)
-	if err != nil {
-		return nil, err
-	}
-
-	var artists []model.Artist
-	if err := json.Unmarshal(body, &artists); err != nil {
-		return nil, err
-	}
-	fmt.Println(artists)
-
-	return artists, nil
-}
-
 func HomeHandler(w http.ResponseWriter, r *http.Request) {
-	// ❌ Wrong path
 	if r.URL.Path != "/" {
 		ErrorHandler(
 			w,
@@ -50,8 +22,9 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Get artists
-	artists, err := getArtists()
+	var artists []model.Artist
+
+	_, err := hook.ApiCall(ARTIST_URL, &artists)
 	if err != nil {
 		ErrorHandler(
 			w,
@@ -63,7 +36,6 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Parse template
 	tmpl, err := template.ParseFiles("template/index.html")
 	if err != nil {
 		ErrorHandler(
@@ -76,7 +48,6 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Execute template
 	err = tmpl.Execute(w, artists)
 	if err != nil {
 		ErrorHandler(

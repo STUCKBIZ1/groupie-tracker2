@@ -11,8 +11,8 @@ import (
 func Server() {
 	route.Route()
 	config.RegisterAssets()
-	fmt.Println("Listning to http://localhost:8080")
-	if err := http.ListenAndServe(":8080", nil); err != nil {
+	fmt.Println("Listning to http://localhost:8055")
+	if err := http.ListenAndServe(":8055", nil); err != nil {
 		fmt.Println("Error: Runing server")
 	}
 }
