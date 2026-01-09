@@ -30,7 +30,7 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 	artistURL := fmt.Sprintf("%s/%s", ARTIST_URL, artistID)
 	var artist model.Artist
 	var d_relation model.Relation
-	_, err := hook.ApiCall(artistURL, &artist)
+	err := hook.ApiCall(artistURL, &artist)
 	if err != nil {
 		ErrorHandler(
 			w,
@@ -41,7 +41,7 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 		)
 		return
 	}
-	_, err = hook.ApiCall(artist.Relations, &d_relation)
+	err = hook.ApiCall(artist.Relations, &d_relation)
 	if err != nil {
 		ErrorHandler(
 			w,

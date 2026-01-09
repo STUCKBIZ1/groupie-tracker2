@@ -24,7 +24,7 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 
 	var artists []model.Artist
 
-	_, err := hook.ApiCall(ARTIST_URL, &artists)
+	err := hook.ApiCall(ARTIST_URL, &artists)
 	if err != nil {
 		ErrorHandler(
 			w,

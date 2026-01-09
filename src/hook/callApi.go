@@ -6,25 +6,24 @@ import (
 	"net/http"
 )
 
-func ApiCall(url string, typ any) (any, error) {
+func ApiCall(url string, typ any) error {
 	resp, err := http.Get(url)
 	if err != nil {
-		return nil, err
+		return err
 	}
 	defer resp.Body.Close()
 
 	if resp.StatusCode != http.StatusOK {
-		return nil, http.ErrHandlerTimeout
+		return http.ErrHandlerTimeout
 	}
 
 	data, err := io.ReadAll(resp.Body)
 	if err != nil {
-		return nil, err
+		return err
 	}
 	err = json.Unmarshal(data, typ)
 	if err != nil {
-		return nil, err
+		return err
 	}
-
-	return typ, nil
+	return json.Unmarshal(data, typ)
 }

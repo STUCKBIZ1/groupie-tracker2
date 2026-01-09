@@ -42,7 +42,7 @@
                 <h2>Tour Locations</h2>
                 {{ range $location, $dates := .Relation.DatesLocations }}
                     <div class="relation-item">
-                        <h3>{{ $location }}</h3>
+                        <li>{{ $location }}</li>
                     </div>
                 {{ end }}
             </div>
@@ -51,8 +51,8 @@
             <div class="info-card">
                 <h2>Concert Dates</h2>
                  {{ range $location, $dates := .Relation.DatesLocations }}
-                    <div class="relation-item">
-                        <h3>{{ $dates }}</h3> <br>
+                    <div class="members-list">
+                        <li>{{ $dates }}</li> <br>
                     </div>
                 {{ end }}
             </div>
@@ -63,8 +63,8 @@
 
             <div class="relations-list">
                 {{ range $location, $dates := .Relation.DatesLocations }}
-                    <div class="relation-item">
-                        <h3>{{ $location }}</h3>
+                    <div class="members-list">
+                        <li>{{ $location }}</li>
                         <ul>
                             {{ range $dates }}
                                 <li>{{ . }}</li>
